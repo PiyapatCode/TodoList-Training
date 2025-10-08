@@ -1,17 +1,21 @@
 import Header from './components/Header'
 import './App.css'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import Bodyer from './components/Body'
 function App() {
 
-  const [data,setData] = useState([
-    {}])
+  const [data,setData] = useState(()=>{
+      const saved = localStorage.getItem("saveData")
+      return saved? JSON.parse(saved):[]
+  })
     function deleteUser(id){
        const result =data.filter((user)=>user.id!==id)
        setData(result)
     }
-   
+   useEffect(()=>{
+   localStorage.setItem("saveData",JSON.stringify(data))
+   },[data])
   return (
     <>
      <Header/>
